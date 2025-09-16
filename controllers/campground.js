@@ -21,15 +21,10 @@ module.exports.createCampground = async(req, res, next) => {
      
     const campground = new Campground(req.body.campground)
     campground.geometry = geoData.body.features[0].geometry;
-    console.log("Create New Camp Ground");
-    console.log(req.files)
     if(req.files)
         campground.images=  req.files.map( f => ({url : f.path, filename : f.filename } ) )
-        console.log( "Cmapground Iamges");
-        console.log(campground.images)
     campground.author = req.user._id;
     await campground.save();
-    console.log(campground);
     req.flash('success', 'Successfully made a new campground!');
     res.redirect(`/campgrounds/${campground._id}`);
 }
@@ -59,10 +54,8 @@ module.exports.editCampground = async(req, res, next) => {
 }
 
 module.exports.updateCampground = async(req, res, next) => {
-     const { id } = req.params;
-    console.log(req.body);
+    const { id } = req.params;
     const campground = await Campground.findByIdAndUpdate(id, {...req.body.campground})
-    console.log(req.files)
     const imgs = req.files.map( f => ({url : f.path, filename : f.filename } ) );
     
     campground.images.push( ...imgs);
@@ -70,10 +63,8 @@ module.exports.updateCampground = async(req, res, next) => {
     if(req.body.deleteIamges){
         for(let filename of req.body.deleteIamges){
            const result=  await cloudinary.uploader.destroy(filename);
-           console.log(result);
         }
         await campground.updateOne({ $pull : { images: { filename: {$in: req.body.deleteIamges} } } })
-        console.log(campground);
     }
    
     req.flash('success', 'Successfully updated campground!')

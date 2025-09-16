@@ -56,7 +56,6 @@ CampgroundSchema.virtual('properties.popUpMarkup').get(function() {
 });
 
 CampgroundSchema.post('findOneAndDelete', async function(doc){
-    console.log(doc)
     if(doc){
         await Review.deleteMany({
             _id:{

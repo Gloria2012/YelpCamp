@@ -4,7 +4,7 @@ const coordinates = camp.coordinates;
 const campTitle = JSON.parse(cmpTitle);
 const campLocation = JSON.parse(cmpLocation);
 
-console.log(coordinates)
+//console.log(coordinates)
 const map = new mapboxgl.Map({
     container: 'map', // container ID
     style: 'mapbox://styles/mapbox/streets-v12', // style URL
